@@ -7,7 +7,7 @@ desenhado dentro de um terminal).
 Este repositório guarda o layout, todos os mods de que ele depende e um instalador, para que um
 Herdr recém-instalado fique igual ao original.
 
-![Esquema do layout](layouts/herdr-tode.svg)
+![O tode ao lado dos agentes](preview.png)
 
 ## O que você vê
 
@@ -22,6 +22,13 @@ Herdr recém-instalado fique igual ao original.
 
 O tode abre na pasta do Space. Um Ctrl+clique num caminho de arquivo em qualquer terminal abre o
 arquivo no tode daquele Space, já na linha e coluna do link.
+
+| Só agentes | Só o tode |
+|---|---|
+| ![Space sem tode](docs/agents-only.png) | ![Space só com o tode](docs/tode-only.png) |
+
+As imagens vêm do ambiente de demonstração descrito [mais abaixo](#ambiente-de-demonstração):
+projetos e agentes de exemplo, nenhum dado real.
 
 ## Instalar num Herdr recém-instalado
 
@@ -138,6 +145,25 @@ cp ~/.local/state/herdr-folders/state.json external/state/herdr-folders/
 O `settings.json` do herdr-vscode guarda, entre outras coisas, se o painel inferior começa
 fechado (`panel.visible`).
 
+## Ambiente de demonstração
+
+`tools/demo.sh` abre um segundo Herdr, separado do seu: outra pasta HOME, outra sessão do
+herdr-core e os projetos de exemplo de `demo/`. Serve para testar o instalador num Herdr zerado e
+para refazer os screenshots.
+
+```sh
+tools/demo.sh start      # cria a HOME de exemplo e abre a janela (Herdr recém-instalado)
+tools/demo.sh install    # roda o install.py dentro dela
+tools/demo.sh settle     # dispensa as boas-vindas do Herdr, tira o som e amplia a janela
+tools/demo.sh scene      # abre os Spaces, os agentes de exemplo e o tode
+tools/demo.sh run herdr-app shot docs/tode-and-agents.png
+tools/demo.sh stop       # fecha a janela e encerra só o que a demonstração iniciou
+```
+
+Os "agentes" são um script (`demo/bin/demo-agent`) que imprime uma conversa fixa e informa um
+status ao Herdr. A pasta usada é `$HERDR_TODE_DEMO` (padrão: `/tmp/herdr-tode-demo`). O tode da
+demonstração usa a instalação real, mas com dados próprios.
+
 ## Testes
 
 ```sh
@@ -145,7 +171,8 @@ sh tests/run.sh
 ```
 
 Roda as regras do mod `tode` e o handler de links (Node) e o instalador contra uma pasta HOME
-descartável (Python).
+descartável (Python). O instalador também foi exercitado num Herdr recém-criado pelo ambiente de
+demonstração: todos os mods carregam e o layout abre sem erros.
 
 ## Versões em que foi montado
 

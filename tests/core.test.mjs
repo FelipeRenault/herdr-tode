@@ -19,6 +19,14 @@ test("linkPosition", () => {
   assert.equal(core.linkPosition({ raw: "file:///a/b.ts" }), null);
 });
 
+test("tildePath", () => {
+  assert.equal(core.tildePath("/home/u/Projects/app", "/home/u"), "~/Projects/app");
+  assert.equal(core.tildePath("/home/u", "/home/u"), "~");
+  assert.equal(core.tildePath("/home/user2/x", "/home/u"), "/home/user2/x");
+  assert.equal(core.tildePath("/srv/app", "/home/u"), "/srv/app");
+  assert.equal(core.tildePath(null, "/home/u"), "");
+});
+
 test("gotoArg", () => {
   assert.equal(core.gotoArg({ path: "/a/b.ts" }), "/a/b.ts");
   assert.equal(core.gotoArg({ path: "/a/b.ts", line: 3 }), "/a/b.ts:3:1");

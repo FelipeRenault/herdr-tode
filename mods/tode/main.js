@@ -13,7 +13,7 @@ import { theme, layout, run, hc, exec, terminals, spaces, panes, focused, shared
 import {
   MOD, CARD, TERM_BLOCK, TOGGLE_BLOCK, TERMINALS_CARD, SPACE_LABEL, WINDOWS_KEY, INBOX_KEY,
   findNode, withContent, withChild, sameContent, spaceFolder, panesOfSpace, gotoArg, newestUnclaimed, onlyUnclaimedSince,
-  freshRequests, withRequest, isAnchorTab, isIdleTab, liveBySpace,
+  freshRequests, withRequest, isAnchorTab, isIdleTab, liveBySpace, tildePath,
 } from "./core.js";
 
 const TICK_MS = 300;
@@ -512,7 +512,7 @@ export default class Tode extends View {
       .text_size(12).text_color(t.foreground)
       .child(svg(ICON("file-code")).size(HEAD_ICON_PX).flex_none().text_color(t.muted))
       .child(div().flex_none().font_medium().child("tode"))
-      .child(div().flex_1().min_w(0).truncate().text_color(t.dim).child(win?.folder ?? ""))
+      .child(div().flex_1().min_w(0).truncate().text_color(t.dim).child(tildePath(win?.folder, home())))
       .when(Boolean(space && win), (el) => el.child(this.iconButton(t, "tode-close", "x", "Close tode in this space", () => post({ kind: "close", space: space.id }))));
   }
 

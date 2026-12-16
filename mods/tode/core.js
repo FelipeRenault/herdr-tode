@@ -98,6 +98,13 @@ export function linkPosition(link) {
   return match ? { line: Number(match[1]), column: Number(match[2] ?? 1) } : null;
 }
 
+export function tildePath(path, homeDir) {
+  if (!path || !homeDir) {
+    return path ?? "";
+  }
+  return path === homeDir || path.startsWith(`${homeDir}/`) ? `~${path.slice(homeDir.length)}` : path;
+}
+
 export const gotoArg = (target) => (target.line ? `${target.path}:${target.line}:${target.column ?? 1}` : target.path);
 
 export const opensElsewhere = (path) => NOT_TEXT.test(String(path ?? ""));

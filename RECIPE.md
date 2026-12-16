@@ -4,7 +4,7 @@ A Herdr layout where every space has a real editor beside its agents: tode (VS C
 terminal with Kitty graphics). The left column always shows spaces, projects, agents and tasks;
 the editor opens in the space's folder and Ctrl-clicked file paths open in it at their line.
 
-![Herdr + tode](layouts/herdr-tode.svg)
+![Herdr + tode](preview.png)
 
 ## What you see
 

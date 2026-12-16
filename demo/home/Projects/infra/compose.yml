@@ -1,0 +1,11 @@
+services:
+  api:
+    build: ../weather-api
+    environment:
+      PORT: "8080"
+    ports:
+      - "8080:8080"
+  web:
+    build: ../weather-web
+    ports:
+      - "8081:80"
