@@ -1,0 +1,6 @@
+{
+  "globs": ["~/Projects/*/"],
+  "excludes": [],
+  "projects": [],
+  "autoOpen": true
+}

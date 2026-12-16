@@ -1,0 +1,148 @@
+{
+  "global": {
+    "alt-1": "space.select:1",
+    "alt-2": "space.select:2",
+    "alt-3": "space.select:3",
+    "alt-4": "space.select:4",
+    "alt-5": "space.select:5",
+    "alt-6": "space.select:6",
+    "alt-7": "space.select:7",
+    "alt-8": "space.select:8",
+    "alt-9": "space.select:9",
+    "alt-h": "pane.go:left",
+    "alt-j": "pane.go:down",
+    "alt-k": "pane.go:up",
+    "alt-l": "pane.go:right",
+    "alt-left": "pane.go:left",
+    "alt-right": "pane.go:right",
+    "alt-shift-h": "pane.swap:left",
+    "alt-shift-j": "pane.swap:down",
+    "alt-shift-k": "pane.swap:up",
+    "alt-shift-l": "pane.swap:right",
+    "ctrl-+": "app.zoom_in",
+    "ctrl--": "app.zoom_out",
+    "ctrl-0": "app.zoom_reset",
+    "ctrl-=": "app.zoom_in",
+    "ctrl-1": "tab.select:1",
+    "ctrl-2": "tab.select:2",
+    "ctrl-3": "tab.select:3",
+    "ctrl-4": "tab.select:4",
+    "ctrl-5": "tab.select:5",
+    "ctrl-6": "tab.select:6",
+    "ctrl-7": "tab.select:7",
+    "ctrl-8": "tab.select:8",
+    "ctrl-9": "tab.select:9",
+    "ctrl-pagedown": "tab.next",
+    "ctrl-pageup": "tab.prev",
+    "ctrl-tab": "tab.next",
+    "ctrl-shift-tab": "tab.prev",
+    "alt-]": "tab.next",
+    "alt-[": "tab.prev",
+    "ctrl-shift-pagedown": "space.next",
+    "ctrl-shift-pageup": "space.prev",
+    "alt-down": "agent.next",
+    "alt-up": "agent.prev",
+    "ctrl-?": "app.help",
+    "ctrl-shift-/": "app.help",
+    "ctrl-shift-?": "app.help",
+    "ctrl-shift-b": "layout.toggle:sidebar",
+    "ctrl-shift-n": "space.new",
+    "ctrl-t": {"command": "tab.new", "args": {"argv": ["claude"]}},
+    "ctrl-shift-k": "mod.open:picker",
+    "ctrl-shift-p": "app.palette",
+    "ctrl-,": "app.settings",
+    "ctrl-shift-o": "pane.split:right",
+    "ctrl-shift-e": "pane.split:down",
+    "ctrl-shift-w": "tab.close",
+    "ctrl-shift-x": "pane.close",
+    "ctrl-shift-z": "pane.zoom",
+    "ctrl-shift-l": "layout.switch",
+    "f2": "tab.rename",
+    "shift-f2": "space.rename",
+    "ctrl-shift-y": "layout.toggle:herdr-notes"
+  },
+  "terminal": {
+    "ctrl-backspace": "send:\u0017",
+    "ctrl-left": "send:\u001bb",
+    "ctrl-right": "send:\u001bf",
+    "ctrl-shift-c": "terminal.copy",
+    "ctrl-shift-v": "terminal.paste",
+    "ctrl-shift-f": "terminal.search",
+    "ctrl-v": "terminal.paste_image",
+    "ctrl-insert": "terminal.copy",
+    "shift-insert": "terminal.paste",
+    "ctrl-e": "terminal",
+    "ctrl-j": "terminal",
+    "ctrl-s": "terminal"
+  },
+  "mod:editor": {
+    "ctrl-s": "editor.save"
+  },
+  "layout:herdr-vscode": {
+    "ctrl-p": "herdr-vscode-titlebar.goto",
+    "ctrl-shift-o": "herdr-vscode-titlebar.symbols",
+    "ctrl-shift-f": "herdr-vscode-activity.search",
+    "ctrl-shift-e": "herdr-vscode-activity.explorer",
+    "ctrl-shift-g": "herdr-vscode-activity.scm",
+    "ctrl-shift-r": "herdr-vscode-activity.running",
+    "ctrl-j": "herdr-vscode-activity.panel",
+    "ctrl-`": "herdr-vscode-activity.panel",
+    "ctrl-e": "herdr-vscode-tabs.switch",
+    "ctrl-\\": "pane.split:right",
+    "ctrl-s": "herdr-vscode-files.save",
+    "ctrl-w": "herdr-vscode-activity.closeTerminal",
+    "ctrl-shift-t": "herdr-vscode-activity.reopenTerminal"
+  },
+  "layout:herdr-tode": {
+    "ctrl-p": "tode.key-ctrl-p",
+    "ctrl-shift-e": "tode.key-ctrl-shift-e",
+    "ctrl-shift-g": "tode.key-ctrl-shift-g",
+    "ctrl-shift-o": "tode.key-ctrl-shift-o",
+    "ctrl-\\": "tode.key-ctrl-backslash",
+    "ctrl-w": "tode.key-ctrl-w",
+    "ctrl-shift-t": "tode.key-ctrl-shift-t",
+    "ctrl-shift-k": "tode.key-ctrl-shift-k",
+    "ctrl-pageup": "tode.key-ctrl-pageup",
+    "ctrl-pagedown": "tode.key-ctrl-pagedown",
+    "alt-up": "tode.key-alt-up",
+    "alt-down": "tode.key-alt-down",
+    "alt-left": "tode.key-alt-left",
+    "alt-right": "tode.key-alt-right",
+    "f2": "tode.key-f2",
+    "ctrl-j": "herdr-vscode-activity.panel",
+    "ctrl-`": "herdr-vscode-activity.panel",
+    "ctrl-e": "herdr-vscode-tabs.switch"
+  },
+  "mod:herdr-vscode-files": {
+    "ctrl-w": "herdr-vscode-activity.closeEditor",
+    "ctrl-shift-t": "herdr-vscode-activity.reopenEditor"
+  },
+  "mod:herdr-vscode-changes": {
+    "ctrl-w": "herdr-vscode-activity.closeEditor",
+    "ctrl-shift-t": "herdr-vscode-activity.reopenEditor"
+  },
+  "mod:herdr-vscode-graph": {
+    "ctrl-w": "herdr-vscode-activity.closeEditor",
+    "ctrl-shift-t": "herdr-vscode-activity.reopenEditor"
+  },
+  "mod:herdr-vscode-workspace": {
+    "ctrl-w": "herdr-vscode-activity.closeEditor",
+    "ctrl-shift-t": "herdr-vscode-activity.reopenEditor"
+  },
+  "mod:herdr-vscode-search": {
+    "ctrl-w": "herdr-vscode-activity.closeEditor",
+    "ctrl-shift-t": "herdr-vscode-activity.reopenEditor"
+  },
+  "mod:herdr-vscode-ci": {
+    "ctrl-w": "herdr-vscode-activity.closeEditor",
+    "ctrl-shift-t": "herdr-vscode-activity.reopenEditor"
+  },
+  "mod:herdr-vscode-projects": {
+    "ctrl-w": "herdr-vscode-activity.closeEditor",
+    "ctrl-shift-t": "herdr-vscode-activity.reopenEditor"
+  },
+  "mod:herdr-vscode-updates": {
+    "ctrl-w": "herdr-vscode-activity.closeEditor",
+    "ctrl-shift-t": "herdr-vscode-activity.reopenEditor"
+  }
+}

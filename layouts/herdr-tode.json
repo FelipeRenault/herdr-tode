@@ -1,0 +1,427 @@
+{
+  "id": "root",
+  "type": "column",
+  "children": [
+    {
+      "id": "titlebar",
+      "type": "block",
+      "content": {
+        "mod": "herdr-vscode-titlebar"
+      },
+      "size": {
+        "px": 38
+      },
+      "window_drag": true
+    },
+    {
+      "id": "body",
+      "type": "row",
+      "children": [
+        {
+          "id": "sidebar",
+          "type": "column",
+          "children": [
+            {
+              "id": "spaces",
+              "type": "block",
+              "content": {
+                "mod": "spaces"
+              },
+              "size": {
+                "px": 170
+              },
+              "min": 90,
+              "background": "chrome",
+              "border": {
+                "width": 1,
+                "color": "raised"
+              },
+              "radius": 12,
+              "padding": 4
+            },
+            {
+              "id": "projects",
+              "type": "block",
+              "content": {
+                "mod": "herdr-vscode-projects"
+              },
+              "size": {
+                "weight": 1
+              },
+              "min": 120,
+              "background": "chrome",
+              "border": {
+                "width": 1,
+                "color": "raised"
+              },
+              "radius": 12,
+              "padding": 4
+            },
+            {
+              "id": "agents",
+              "type": "block",
+              "content": {
+                "mod": "agents"
+              },
+              "size": {
+                "px": 200
+              },
+              "min": 90,
+              "background": "chrome",
+              "border": {
+                "width": 1,
+                "color": "raised"
+              },
+              "radius": 12,
+              "padding": 4
+            },
+            {
+              "id": "herdr-notes",
+              "type": "block",
+              "content": {
+                "mod": "herdr-notes"
+              },
+              "size": {
+                "px": 300
+              },
+              "min": 140,
+              "background": "background",
+              "border": {
+                "width": 1,
+                "color": "raised"
+              },
+              "radius": 12,
+              "padding": 4
+            }
+          ],
+          "size": {
+            "px": 300
+          },
+          "min": 200,
+          "max": 640,
+          "gap": 6
+        },
+        {
+          "id": "work",
+          "type": "column",
+          "children": [
+            {
+              "id": "work-row",
+              "type": "row",
+              "children": [
+                {
+                  "id": "tode-card",
+                  "type": "column",
+                  "children": [
+                    {
+                      "id": "tode-head",
+                      "type": "block",
+                      "content": {
+                        "mod": "tode",
+                        "props": {
+                          "part": "head"
+                        }
+                      },
+                      "size": {
+                        "px": 29
+                      }
+                    },
+                    {
+                      "id": "tode-term",
+                      "type": "block",
+                      "content": {
+                        "mod": "tode",
+                        "props": {
+                          "part": "empty"
+                        }
+                      },
+                      "padding": [
+                        4,
+                        4
+                      ]
+                    }
+                  ],
+                  "size": {
+                    "weight": 1
+                  },
+                  "min": 320,
+                  "hidden": true,
+                  "background": "background",
+                  "border": {
+                    "width": 1,
+                    "color": "raised"
+                  },
+                  "radius": 12
+                },
+                {
+                  "id": "terminals-card",
+                  "type": "column",
+                  "children": [
+                    {
+                      "id": "tabs-row",
+                      "type": "row",
+                      "children": [
+                        {
+                          "id": "tode-toggle",
+                          "type": "block",
+                          "content": {
+                            "mod": "tode",
+                            "props": {
+                              "part": "toggle"
+                            }
+                          },
+                          "size": {
+                            "px": 30
+                          }
+                        },
+                        {
+                          "id": "tabs",
+                          "type": "block",
+                          "content": {
+                            "mod": "herdr-vscode-tabs",
+                            "props": {
+                              "style": "vscode"
+                            }
+                          }
+                        }
+                      ],
+                      "size": {
+                        "px": 29
+                      },
+                      "resizable": false
+                    },
+                    {
+                      "id": "breadcrumbs",
+                      "type": "block",
+                      "content": {
+                        "mod": "herdr-vscode-tabs",
+                        "props": {
+                          "breadcrumbs": true
+                        }
+                      },
+                      "size": {
+                        "px": 24
+                      }
+                    },
+                    {
+                      "id": "main",
+                      "type": "block",
+                      "content": {
+                        "tab": "active",
+                        "pane": {
+                          "header": {
+                            "content": {
+                              "mod": "pane"
+                            },
+                            "reveal": "hover",
+                            "height": 26,
+                            "position": "top"
+                          },
+                          "background": "background",
+                          "border": {
+                            "width": 1,
+                            "color": "border"
+                          },
+                          "focus": {
+                            "width": 1,
+                            "color": "accent"
+                          },
+                          "radius": 0,
+                          "gap": 0
+                        }
+                      },
+                      "padding": [
+                        4,
+                        4
+                      ]
+                    },
+                    {
+                      "id": "claude-strip",
+                      "type": "block",
+                      "content": {
+                        "mod": "claude-status",
+                        "props": {
+                          "part": "strip"
+                        }
+                      },
+                      "size": {
+                        "px": 58
+                      },
+                      "min": 58
+                    }
+                  ],
+                  "size": {
+                    "weight": 1
+                  },
+                  "min": 280,
+                  "background": "background",
+                  "border": {
+                    "width": 1,
+                    "color": "raised"
+                  },
+                  "radius": 12,
+                  "resizable": true
+                }
+              ],
+              "gap": 6
+            },
+            {
+              "id": "bottom",
+              "type": "column",
+              "children": [
+                {
+                  "id": "panel-head",
+                  "type": "block",
+                  "content": {
+                    "mod": "herdr-vscode-panel"
+                  },
+                  "size": {
+                    "px": 34
+                  }
+                },
+                {
+                  "id": "term-row",
+                  "type": "row",
+                  "children": [
+                    {
+                      "id": "term-list",
+                      "type": "block",
+                      "content": {
+                        "mod": "herdr-vscode-panel",
+                        "props": {
+                          "list": true
+                        }
+                      },
+                      "size": {
+                        "px": 170
+                      },
+                      "min": 110,
+                      "hidden": true
+                    },
+                    {
+                      "id": "term",
+                      "type": "block",
+                      "content": {
+                        "mod": "herdr-vscode-panel",
+                        "props": {
+                          "view": "problems"
+                        }
+                      }
+                    },
+                    {
+                      "id": "term-split",
+                      "type": "block",
+                      "content": {
+                        "mod": "herdr-vscode-panel",
+                        "props": {
+                          "empty": true
+                        }
+                      },
+                      "min": 80,
+                      "hidden": true
+                    }
+                  ],
+                  "gap": 4
+                }
+              ],
+              "size": {
+                "px": 260
+              },
+              "min": 100,
+              "background": "background",
+              "border": {
+                "width": 1,
+                "color": "raised"
+              },
+              "radius": 12,
+              "padding": 4,
+              "resizable": true,
+              "hidden": true
+            }
+          ],
+          "padding": [
+            0,
+            6
+          ],
+          "gap": 6
+        }
+      ],
+      "padding": [
+        2,
+        0
+      ]
+    },
+    {
+      "id": "status",
+      "type": "block",
+      "content": {
+        "mod": "herdr-vscode-status",
+        "props": {
+          "style": "vscode"
+        }
+      },
+      "size": {
+        "px": 24
+      }
+    },
+    {
+      "id": "activity",
+      "type": "block",
+      "content": {
+        "mod": "herdr-vscode-activity"
+      },
+      "size": {
+        "px": 0
+      }
+    },
+    {
+      "id": "tode",
+      "type": "block",
+      "content": {
+        "mod": "tode"
+      },
+      "size": {
+        "px": 0
+      }
+    },
+    {
+      "id": "claude-resume",
+      "type": "block",
+      "content": {
+        "mod": "claude-resume"
+      },
+      "size": {
+        "px": 0
+      }
+    },
+    {
+      "id": "claude-alerts",
+      "type": "block",
+      "content": {
+        "mod": "claude-alerts"
+      },
+      "size": {
+        "px": 0
+      }
+    }
+  ],
+  "title": "Herdr + tode",
+  "background": "canvas",
+  "theme": {
+    "light": "herdr-vscode-light-modern",
+    "dark": "atom-one-dark"
+  },
+  "terminal_padding": [
+    10,
+    12
+  ],
+  "titlebar": "none",
+  "traffic_lights": [
+    12,
+    12
+  ],
+  "preview": "layouts/herdr-tode.svg",
+  "link_handlers": [
+    "tode"
+  ]
+}
