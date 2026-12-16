@@ -14,8 +14,9 @@ the machine this layout comes from. Each stays under its own license; the licens
 [vercel/geist-font](https://github.com/vercel/geist-font) v1.9.2 (SIL Open Font License; the text
 is next to the file).
 
-The mods `tode`, `claude-resume` and `claude-alerts`, the layout, the installer and the tools were
-written for this setup.
+The mods `tode`, `claude-resume` and `claude-alerts`, the layout, the installer, the tools, the
+tests and the demo were written for this setup and are under the MIT license in
+[`LICENSE`](LICENSE). The three sets above keep their own licenses, local changes included.
 
 ## What was changed
 

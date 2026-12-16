@@ -180,9 +180,13 @@ Herdr 0.1.21, herdr-core 0.1.23, tode 0.4.7, Ubuntu 24.04. Os mods do Herdr são
 dentro do app e podem precisar de ajuste em versões futuras: `herdr-app check <pasta do mod>` diz
 o que quebrou.
 
-## Créditos
+## Licença e créditos
+
+O que foi escrito para este repositório está sob a licença MIT ([LICENSE](LICENSE)): o layout, os
+mods `tode`, `claude-resume` e `claude-alerts`, o instalador, as ferramentas, os testes e o
+ambiente de demonstração.
 
 Os mods `herdr-vscode-*`, `claude-status` e `herdr-notes` são de terceiros, incluídos aqui já
-adaptados, sob as licenças deles. Origem, versão e o que foi alterado estão em
+adaptados, e continuam sob as licenças deles. Origem, versão e o que foi alterado estão em
 [CREDITS.md](CREDITS.md); as licenças, em [`licenses/`](licenses/). `RECIPE.md` descreve o layout
 no formato que o Herdr usa para compartilhar layouts.
