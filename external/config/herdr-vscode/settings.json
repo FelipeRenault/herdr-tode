@@ -1,5 +1,20 @@
 {
   "files": {
     "autoSave": "off"
+  },
+  "activity": {
+    "order": [],
+    "hidden": [],
+    "explorerSections": {
+      "timeline": true,
+      "npm": true
+    }
+  },
+  "panel": {
+    "view": "problems",
+    "visible": false
+  },
+  "scm": {
+    "diffLayout": "inline"
   }
 }

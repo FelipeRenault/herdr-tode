@@ -126,10 +126,17 @@ git diff --stat
 ```
 
 O exportador copia o layout, os mods, os temas, o `keys.json` e o `settings.json`. Os arquivos de
-`external/` são mantidos à mão: três deles foram escritos a partir de anotações, não copiados da
-máquina original, então confira com os seus antes de confiar neles
-(`barnuri.project-manager/projects.json`, `barnuri.auto-update/config.json` e
-`herdr-vscode/settings.json`).
+`external/` ficam fora da pasta do Herdr e são mantidos à mão; para atualizá-los:
+
+```sh
+cp ~/.config/herdr/plugins/config/barnuri.project-manager/projects.json external/config/herdr/plugins/config/barnuri.project-manager/
+cp ~/.config/herdr/plugins/config/barnuri.auto-update/config.json external/config/herdr/plugins/config/barnuri.auto-update/
+cp ~/.config/herdr-vscode/settings.json external/config/herdr-vscode/
+cp ~/.local/state/herdr-folders/state.json external/state/herdr-folders/
+```
+
+O `settings.json` do herdr-vscode guarda, entre outras coisas, se o painel inferior começa
+fechado (`panel.visible`).
 
 ## Testes
 
