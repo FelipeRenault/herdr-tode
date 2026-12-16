@@ -1,192 +1,172 @@
 # Herdr + tode
 
-Um layout para o [Herdr](https://herdr.dev) (o app de desktop) em que cada Space tem, ao lado dos
-agentes, um editor de verdade: o [tode](https://github.com/zenbu-labs/terminal-code) (VS Code
-desenhado dentro de um terminal).
+A layout for [Herdr](https://herdr.dev), the desktop app for terminals and coding agents, where
+every space has a real editor beside its agents:
+[tode](https://github.com/zenbu-labs/terminal-code), VS Code drawn inside a terminal.
 
-Este repositório guarda o layout, todos os mods de que ele depende e um instalador, para que um
-Herdr recém-instalado fique igual ao original.
+![tode beside the agents](preview.png)
 
-![O tode ao lado dos agentes](preview.png)
+- **Left column**, always there: Spaces, Projects, Agents, and Tasks and Notes.
+- **Work area**: the tode card and the agents card, side by side.
+  - A space without tode gives the whole row to its agents.
+  - Close the last agent of a space that has tode, and tode takes the whole row.
+- **Under the agents**: Claude Code's context, limits and cost for the shown tab.
+- **Ctrl-click a file path** in any terminal and it opens in that space's tode, at the line and
+  column of the link. tode opens in the space's folder, one per space.
 
-## O que você vê
+The title bar, the bottom panel (Problems, Terminal, Ports) and the status bar come from
+[herdr-vscode](https://github.com/barnuri/herdr-vscode), which this layout is built on.
 
-- **Coluna da esquerda**, fixa: Spaces, Projects, Agents e Tasks/Notes, um sobre o outro.
-- **Área de trabalho**: o cartão do tode à esquerda e o cartão dos agentes à direita.
-  - Sem tode aberto no Space, os agentes ocupam toda a largura.
-  - Com os dois, dividem o espaço.
-  - Se o último agente do Space fechar com o tode aberto, o tode ocupa toda a largura.
-- **Rodapé do cartão dos agentes**: uso de tokens e limites do Claude Code.
-- Barra de título, painel inferior (Problems, Terminal, Ports) e barra de status vêm do layout
-  `herdr-vscode`, que serviu de base.
-
-O tode abre na pasta do Space. Um Ctrl+clique num caminho de arquivo em qualquer terminal abre o
-arquivo no tode daquele Space, já na linha e coluna do link.
-
-| Só agentes | Só o tode |
+| Agents only | tode only |
 |---|---|
-| ![Space sem tode](docs/agents-only.png) | ![Space só com o tode](docs/tode-only.png) |
+| ![a space without tode](docs/agents-only.png) | ![a space with only tode](docs/tode-only.png) |
 
-As imagens vêm do ambiente de demonstração descrito [mais abaixo](#ambiente-de-demonstração):
-projetos e agentes de exemplo, nenhum dado real.
+## Install
 
-## Instalar num Herdr recém-instalado
+**With an agent (the Herdr way).** In Herdr, tell your coding agent:
 
-1. Instale o Herdr e abra-o uma vez, para que ele crie `~/.config/herdr-app`.
-2. Instale o tode:
+```
+Read ~/.config/herdr-app/AGENTS.md, then add this layout: https://github.com/FelipeRenault/herdr-tode
+```
 
-   ```sh
-   curl -fsSL https://tode.sh/install | bash
-   ```
+Herdr's `AGENTS.md` tells it how to read the recipe, copy the files and check them. This layout
+needs a few things beyond the layout and its mods (themes, key bindings, a few settings files);
+[RECIPE.md](RECIPE.md) lists them under "Built from", and the agent can run `install.py` for all
+of it.
 
-3. Clone este repositório e rode o instalador:
+**With the script.** With Herdr open:
 
-   ```sh
-   git clone <url-deste-repositório> herdr-tode
-   cd herdr-tode
-   python3 install.py
-   ```
+```sh
+git clone https://github.com/FelipeRenault/herdr-tode
+cd herdr-tode
+python3 install.py
+```
 
-4. No Ubuntu 24.04 ou mais novo, libere o sandbox do tode (uma vez, pede sudo). O instalador
-   mostra o comando exato quando ele é necessário:
+It copies the files, adds the layout's key bindings to yours, checks every mod with
+`herdr-app check` and switches to the layout. Anything it replaces is first moved to
+`~/.local/state/herdr-tode/backups/`, and running it again changes nothing. `--dry-run` shows what
+would change; `--skip-keys` leaves `keys.json` alone.
 
-   ```sh
-   bash ~/.local/lib/tode/node_modules/@zenbu-labs/pixel/scripts/apparmor.sh \
-     ~/.local/lib/tode/node_modules/@zenbu-labs/pixel/electron/dist/pixel
-   ```
+Either way, your own layouts stay as they were: `ctrl-shift-l` switches between them.
 
-Com o Herdr aberto, o instalador já troca para o layout. Para alternar entre layouts, use
-`Ctrl+Shift+L`.
+**Then install tode**, if you don't have it:
 
-### O que o instalador faz
+```sh
+curl -fsSL https://tode.sh/install | bash
+```
 
-| Item | Destino | Regra |
-|---|---|---|
-| `mods/*` (22 mods) | `~/.config/herdr-app/mods/` | substitui, com cópia do que havia |
-| `layouts/herdr-tode.*` | `~/.config/herdr-app/layouts/` | substitui, com cópia |
-| `themes/*` | `~/.config/herdr-app/themes/` | substitui, com cópia |
-| `keys.json` | `~/.config/herdr-app/keys.json` | substitui, com cópia (ver `--keys`) |
-| `settings.json` | `~/.config/herdr-app/settings.json` | só se não existir |
-| `external/config/*` | `~/.config/` | só o que não existir |
-| `external/state/*` | `~/.local/state/` | só o que não existir |
-| `statusLine` do Claude Code | `~/.claude/settings.json` | só se não houver outro |
+On Ubuntu 24.04 and newer, tode's window can't start until its sandbox is allowed, once, with
+sudo. `install.py` prints this command when it applies:
 
-As cópias do que foi substituído ficam em `~/.local/state/herdr-tode/backups/<data-hora>/`.
-Rodar de novo não muda nada.
+```sh
+bash ~/.local/lib/tode/node_modules/@zenbu-labs/pixel/scripts/apparmor.sh \
+  ~/.local/lib/tode/node_modules/@zenbu-labs/pixel/electron/dist/pixel
+```
 
-Opções:
+## Requirements
 
-- `--keys merge`: mantém o seu `keys.json` e só acrescenta os atalhos que faltam.
-- `--keys skip`: não mexe no `keys.json`.
-- `--home <pasta>`: outra pasta do Herdr (padrão: `$HERDR_APP_HOME` ou `~/.config/herdr-app`).
-- `--dry-run`: mostra o que mudaria, sem gravar.
-- `--no-check`, `--no-switch`: pula a checagem dos mods e a troca de layout.
+- The Herdr desktop app. Built and tried on Herdr 0.1.21 with herdr-core 0.1.23.
+- Linux. The herdr-vscode mods here are adapted to it (`xdg-open`, `gio`, `wl-copy`); macOS is
+  untried.
+- [tode](https://github.com/zenbu-labs/terminal-code), tried with 0.4.7, and `python3`.
+- [Claude Code](https://claude.com/claude-code): new tabs and projects open `claude`, and the
+  strip under the agents shows its usage. Other agents run in the layout too, from a shell.
+- `wl-clipboard` and `gio`, for the copy and trash actions of the herdr-vscode mods.
 
-### O que fica por sua conta
+## Keys
 
-- **Programas**: Herdr, tode, Claude Code (as abas novas e os projetos abrem `claude`),
-  `python3`, `wl-clipboard` e `gio`. O instalador avisa o que faltar.
-- **Anotações e tarefas**: ficam em `~/.herdr-notes/data.json` e não fazem parte do repositório.
-- **Lista de projetos**: `~/.config/herdr/plugins/config/barnuri.project-manager/projects.json`.
-  O modelo lista toda subpasta de `~/Projects`.
-
-## Como usar
-
-| Ação | Como |
+| | |
 |---|---|
-| Abrir o tode no Space | botão à esquerda da barra de abas, `Ctrl+Shift+E` ou `Ctrl+P` |
-| Abrir um arquivo na linha | `Ctrl+clique` no caminho, em qualquer terminal |
-| Fechar o tode do Space | `×` no topo do cartão (sem confirmar) ou `Ctrl+Q` dentro dele (confirma) |
-| Novo agente | `Ctrl+T` |
-| Fechar a aba do editor ou o agente | `Ctrl+W`, conforme quem tem o teclado |
-| Reabrir a última aba fechada | `Ctrl+Shift+T` |
-| Painel inferior | `` Ctrl+` `` (ou `Ctrl+J`, fora de um terminal) |
-| Esconder a coluna da esquerda | `Ctrl+Shift+B` |
+| Open tode in the space | the button left of the tab bar, `ctrl-shift-e` or `ctrl-p` |
+| Open a file at its line | `ctrl-click` on the path, in any terminal |
+| Close the space's tode | `×` on its bar (at once), or `ctrl-q` inside it (asks first) |
+| New Claude Code agent | `ctrl-t` |
+| Close the editor tab, or the agent | `ctrl-w`, whichever has the keyboard |
+| Reopen the last one closed | `ctrl-shift-t` |
+| Bottom panel | `` ctrl-` `` |
+| Tasks and Notes | `ctrl-shift-y` |
+| Left column | `ctrl-shift-b` |
 
-Com o tode em foco, estas teclas vão para ele em vez do Herdr: `Ctrl+P`, `Ctrl+Shift+E`,
-`Ctrl+Shift+G`, `Ctrl+Shift+O`, `Ctrl+\`, `Ctrl+Shift+K`, `Ctrl+PageUp/PageDown`, `Alt+↑/↓`,
-`Alt+←/→` e `F2`. Para a paleta de comandos do VS Code, use `F1`.
+While tode has the keyboard, these go to it instead of Herdr: `ctrl-p`, `ctrl-shift-e`,
+`ctrl-shift-g`, `ctrl-shift-o`, `ctrl-\`, `ctrl-shift-k`, `ctrl-pageup`, `ctrl-pagedown`,
+`alt-up`, `alt-down`, `alt-left`, `alt-right` and `f2`. VS Code's command palette is `f1`.
 
-## Detalhes que valem saber
+## What it changes on your computer
 
-- **Atalhos dentro do tode.** O Herdr traduz `Ctrl+←/→` e `Ctrl+Backspace` para o que os shells
-  esperam, em todos os terminais. Para que funcionem no editor, o mod acrescenta quatro atalhos
-  ao VS Code do tode a cada abertura (`mods/tode/keybindings.py`). Efeito colateral: no tode
-  aberto fora do Herdr, `Ctrl+W` apaga a palavra e quem fecha a aba é `Ctrl+F4`.
-- **`Ctrl+Shift+F`** dentro do tode abre a busca de terminal do Herdr, não a busca do VS Code.
-- **Troca de Space.** O Herdr devolve um terminal ao tamanho padrão enquanto ele não está na
-  tela; ao voltar para um Space com tode, ele leva cerca de um segundo para redesenhar.
-- **Aberturas em fila.** O tode não identifica suas janelas, então o mod abre uma de cada vez e
-  descobre qual é a de cada Space pela ordem em que aparecem.
-- **Arquivos abertos pela busca da barra de título e pelo painel Problems** ainda usam o
-  visualizador do `herdr-vscode`, numa aba do Herdr.
-- **Só Spaces deste computador.** O tode não abre em Spaces de outras máquinas.
+- **`~/.config/herdr-app/`**: `layouts/herdr-tode.json` and its preview, 22 folders in `mods/`,
+  four files in `themes/`, and bindings added to `keys.json`: a `layout:herdr-tode` section, and
+  `ctrl-e` and `ctrl-j` handed back to terminal programs. A key you already bound stays yours.
+- **Created only if you don't have them**:
+  - `~/.config/herdr/plugins/config/barnuri.project-manager/projects.json`: the Projects card
+    lists the folders in `~/Projects`. Its gear opens this file.
+  - `~/.config/herdr/plugins/config/barnuri.auto-update/config.json`: herdr-vscode's updater does
+    not restart Herdr or update herdr-core by itself.
+  - `~/.config/herdr-vscode/settings.json`: auto save off, bottom panel closed, inline diffs.
+  - `~/.local/state/herdr-folders/state.json`: ask before ending a running terminal.
+- **`~/.claude/settings.json`**: `statusLine` is pointed at `mods/claude-status/statusline.sh`,
+  only if you have no status line. With one of your own, the usage strip stays empty.
+- **tode's key bindings**: each time tode starts from this layout, four bindings are added to
+  `~/.local/share/tode/vscode/user-data/User/keybindings.json` (see "Good to know").
+- **Data the mods keep**: tasks and notes in `~/.herdr-notes/data.json`; what Claude Code reports
+  per terminal in `~/.config/herdr-app/claude-status/`.
+- **Programs the mods run**: `hc`, `tode`, `python3`, `git`, `sh`, `ps`, `kill`, `lsof`,
+  `xdg-open`, `gio` and `wl-copy`; `ssh` only for workspaces on other machines. git push, pull
+  and sync ask first. No mod calls the network itself.
 
-## Manter o repositório em dia
+If you already use herdr-vscode, its mods are replaced by the copies in this repository, which
+differ from upstream ([CREDITS.md](CREDITS.md) says how). The script keeps yours in the backup
+folder.
 
-Depois de mudar algo em `~/.config/herdr-app`, traga a mudança para cá e revise antes de
-commitar:
+## Good to know
+
+- **Editing keys inside tode.** Herdr turns `ctrl-left`, `ctrl-right` and `ctrl-backspace` into
+  what shells expect, for every terminal. So that they move and delete by word in the editor
+  instead of doing nothing or closing the tab, the layout adds four bindings to tode's VS Code.
+  The side effect: in a tode opened outside Herdr, `ctrl-w` deletes a word and `ctrl-f4` closes
+  the tab.
+- **`ctrl-shift-f`** inside tode opens Herdr's terminal search, not VS Code's.
+- **Switching spaces.** Herdr puts a terminal back to a default size while it is off screen, so
+  a tode takes about a second to redraw when you come back to its space.
+- **One tode starts at a time.** tode has no window id; the layout tells its windows apart by the
+  order they appear in.
+- **Files opened from the title bar's search or the Problems panel** use herdr-vscode's own
+  viewer, in a Herdr tab, not tode.
+- **Local spaces only.** tode does not open in spaces that live on another machine.
+- **tode's sandbox.** If a tode card closes with "could not open the tode window", the AppArmor
+  step above is missing.
+
+## Uninstall
+
+1. If `statusLine` in `~/.claude/settings.json` points at `claude-status/statusline.sh`, remove
+   it first: without the script, every Claude Code response shows an error.
+2. Switch to another layout (`ctrl-shift-l`).
+3. In `~/.config/herdr-app/`, delete `layouts/herdr-tode.json` and `layouts/herdr-tode.svg`, the
+   mod folders (`tode`, `claude-resume`, `claude-alerts`, `claude-status`, `herdr-notes` and
+   every `herdr-vscode-*`) and the themes `herdr-vscode-*.json` and `one-monokai.json`, unless
+   another layout of yours uses them. Remove the `layout:herdr-tode` section from `keys.json`.
+4. From tode's `keybindings.json`, remove the entries for `alt+b`, `alt+f`, `ctrl+w` and
+   `ctrl+f4`.
+5. The files listed under "Created only if you don't have them" and `~/.herdr-notes/` can go
+   too, if nothing else of yours uses them.
+
+What the script replaced when it installed is still in `~/.local/state/herdr-tode/backups/`.
+
+## Development
 
 ```sh
-python3 tools/export.py
-git diff --stat
+sh tests/run.sh                    # the tode mod's rules and link handler, and the installer
+herdr-app check mods/tode          # load a mod once and report problems
 ```
 
-O exportador copia o layout, os mods, os temas, o `keys.json` e o `settings.json`. Os arquivos de
-`external/` ficam fora da pasta do Herdr e são mantidos à mão; para atualizá-los:
+[RECIPE.md](RECIPE.md) is the brief to rebuild the layout from scratch.
 
-```sh
-cp ~/.config/herdr/plugins/config/barnuri.project-manager/projects.json external/config/herdr/plugins/config/barnuri.project-manager/
-cp ~/.config/herdr/plugins/config/barnuri.auto-update/config.json external/config/herdr/plugins/config/barnuri.auto-update/
-cp ~/.config/herdr-vscode/settings.json external/config/herdr-vscode/
-cp ~/.local/state/herdr-folders/state.json external/state/herdr-folders/
-```
+## Credits and license
 
-O `settings.json` do herdr-vscode guarda, entre outras coisas, se o painel inferior começa
-fechado (`panel.visible`).
+The `herdr-vscode-*` mods are from [barnuri/herdr-vscode](https://github.com/barnuri/herdr-vscode)
+(MIT), `claude-status` from [ozcberkay/herdr-coban](https://github.com/ozcberkay/herdr-coban)
+(Apache-2.0) and `herdr-notes` from [pedrohb88/herdr-mods](https://github.com/pedrohb88/herdr-mods)
+(MIT). They are included as adapted for this layout and keep their own licenses, in
+[`licenses/`](licenses/); [CREDITS.md](CREDITS.md) says which version each comes from and what
+was changed.
 
-## Ambiente de demonstração
-
-`tools/demo.sh` abre um segundo Herdr, separado do seu: outra pasta HOME, outra sessão do
-herdr-core e os projetos de exemplo de `demo/`. Serve para testar o instalador num Herdr zerado e
-para refazer os screenshots.
-
-```sh
-tools/demo.sh start      # cria a HOME de exemplo e abre a janela (Herdr recém-instalado)
-tools/demo.sh install    # roda o install.py dentro dela
-tools/demo.sh settle     # dispensa as boas-vindas do Herdr, tira o som e amplia a janela
-tools/demo.sh scene      # abre os Spaces, os agentes de exemplo e o tode
-tools/demo.sh run herdr-app shot docs/tode-and-agents.png
-tools/demo.sh stop       # fecha a janela e encerra só o que a demonstração iniciou
-```
-
-Os "agentes" são um script (`demo/bin/demo-agent`) que imprime uma conversa fixa e informa um
-status ao Herdr. A pasta usada é `$HERDR_TODE_DEMO` (padrão: `/tmp/herdr-tode-demo`). O tode da
-demonstração usa a instalação real, mas com dados próprios.
-
-## Testes
-
-```sh
-sh tests/run.sh
-```
-
-Roda as regras do mod `tode` e o handler de links (Node) e o instalador contra uma pasta HOME
-descartável (Python). O instalador também foi exercitado num Herdr recém-criado pelo ambiente de
-demonstração: todos os mods carregam e o layout abre sem erros.
-
-## Versões em que foi montado
-
-Herdr 0.1.21, herdr-core 0.1.23, tode 0.4.7, Ubuntu 24.04. Os mods do Herdr são código que roda
-dentro do app e podem precisar de ajuste em versões futuras: `herdr-app check <pasta do mod>` diz
-o que quebrou.
-
-## Licença e créditos
-
-O que foi escrito para este repositório está sob a licença MIT ([LICENSE](LICENSE)): o layout, os
-mods `tode`, `claude-resume` e `claude-alerts`, o instalador, as ferramentas, os testes e o
-ambiente de demonstração.
-
-Os mods `herdr-vscode-*`, `claude-status` e `herdr-notes` são de terceiros, incluídos aqui já
-adaptados, e continuam sob as licenças deles. Origem, versão e o que foi alterado estão em
-[CREDITS.md](CREDITS.md); as licenças, em [`licenses/`](licenses/). `RECIPE.md` descreve o layout
-no formato que o Herdr usa para compartilhar layouts.
+Everything else here is under the [MIT license](LICENSE).

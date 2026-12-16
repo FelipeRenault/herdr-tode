@@ -8,7 +8,7 @@ the machine this layout comes from. Each stays under its own license; the licens
 |---|---|---|---|
 | `mods/herdr-vscode-*` (17 folders), `themes/herdr-vscode-*.json`, `themes/one-monokai.json` | [barnuri/herdr-vscode](https://github.com/barnuri/herdr-vscode) | commit `86f4759` (2026-11-18) | MIT, `licenses/herdr-vscode.LICENSE` |
 | `mods/claude-status` | [ozcberkay/herdr-coban](https://github.com/ozcberkay/herdr-coban) | commit `11f42e1` (2026-11-09) | Apache-2.0, `licenses/herdr-coban.LICENSE` |
-| `mods/herdr-notes` | [pedrohb88/herdr-notes](https://github.com/pedrohb88/herdr-notes) | commit `4d23ca2` (2026-11-11) | MIT, `licenses/herdr-notes.LICENSE` |
+| `mods/herdr-notes` | [pedrohb88/herdr-mods](https://github.com/pedrohb88/herdr-mods), then named herdr-notes | commit `4d23ca2` (2026-11-11) | MIT, `licenses/herdr-notes.LICENSE` |
 
 `mods/herdr-vscode-files/fonts/Geist-Italic.ttf` is from
 [vercel/geist-font](https://github.com/vercel/geist-font) v1.9.2 (SIL Open Font License; the text

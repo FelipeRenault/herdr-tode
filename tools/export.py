@@ -2,7 +2,8 @@
 """Copies the herdr-tode layout, and what it needs, from a live Herdr home into this repository.
 
 Run it after changing the setup in ~/.config/herdr-app, then review `git diff` and commit.
-Files outside the Herdr home (external/) are not exported: see the README.
+Files outside the Herdr home (external/) are not exported; copy those by hand. Of keys.json only
+the bindings this layout needs are taken.
 """
 import argparse
 import json
@@ -67,6 +68,18 @@ def resting_layout(tree: dict) -> dict:
     return tree
 
 
+def layout_keys(keys: dict) -> dict:
+    """What someone else's keys.json needs for this layout, and nothing personal.
+
+    Herdr lets the `terminal` section win over a layout's, so a key the layout binds only
+    reaches terminal programs if `terminal` hands it back to them.
+    """
+    section = f"layout:{LAYOUT}"
+    own = keys[section]
+    handed_back = {key: "terminal" for key, action in keys.get("terminal", {}).items() if action == "terminal" and key in own}
+    return {"terminal": handed_back, section: own}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--home", type=Path, default=Path(os.environ.get("HERDR_APP_HOME") or Path.home() / ".config" / "herdr-app"))
@@ -87,9 +100,8 @@ def main():
         shutil.copy2(home / "themes" / f"{name}.json", REPO / "themes" / f"{name}.json")
     print(f"themes: {len(THEMES)}")
 
-    for name in ("keys.json", "settings.json"):
-        shutil.copy2(home / name, REPO / name)
-        print(name)
+    (REPO / "keys.json").write_text(json.dumps(layout_keys(json.loads((home / "keys.json").read_text())), indent=2) + "\n")
+    print("keys.json")
 
 
 if __name__ == "__main__":

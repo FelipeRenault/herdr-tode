@@ -78,7 +78,23 @@ routed key does outside tode (`pane.split`, `pane.go`, `tab.next`, `tab.prev`, `
 `agent.next`, `agent.prev`, `mod.open`, `herdr-vscode-activity.closeTerminal` and
 `.reopenTerminal`). Programs: `hc`, `sh`, `kill`, `python3`, `tode`.
 
-`keys.json` has a `layout:herdr-tode` section that binds the routed keys to `tode.key-<id>`.
+`keys.json` has a `layout:herdr-tode` section that binds the routed keys to `tode.key-<id>`,
+`ctrl-t` to a new Claude Code tab, `ctrl-shift-y` to the Tasks card, and the bottom panel and tab
+switcher to herdr-vscode's commands; its `terminal` section hands `ctrl-e` and `ctrl-j` back to
+terminal programs, since the layout binds them.
+
+Beyond `layouts/` and `mods/`, an install needs:
+
+- the four files of `themes/` in the home's `themes/` (the layout's light theme is one of them);
+- the bindings of `keys.json` merged into the person's, keeping any key they already bound;
+- the files under `external/config` and `external/state`, created in `~/.config` and
+  `~/.local/state` only where missing: without `herdr-vscode/settings.json` the bottom panel
+  opens on start, and without the project-manager file the Projects card is empty;
+- Claude Code's `statusLine` pointed at `mods/claude-status/statusline.sh`, when it has none;
+- tode itself (`curl -fsSL https://tode.sh/install | bash`).
+
+`install.py` does all of it except installing tode, and moves whatever it replaces to
+`~/.local/state/herdr-tode/backups/`.
 
 ## Watch out
 

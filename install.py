@@ -49,7 +49,7 @@ class Installer:
         self.home = args.home.expanduser()
         self.user_home = Path.home()
         self.dry_run = args.dry_run
-        self.keys = args.keys
+        self.skip_keys = args.skip_keys
         self.check = not args.no_check
         self.switch = not args.no_switch
         state_home = Path(os.environ.get("XDG_STATE_HOME") or self.user_home / ".local" / "state")
@@ -107,14 +107,13 @@ class Installer:
             self.install_file(file, self.home / "layouts" / file.name, f"layouts/{file.name}")
         for file in sorted((REPO / "themes").iterdir()):
             self.install_file(file, self.home / "themes" / file.name, f"themes/{file.name}")
-        # settings.json is the person's: zoom, sounds, fonts. Only a home without one gets ours.
-        self.install_file(REPO / "settings.json", self.home / "settings.json", "settings.json", replace=False)
 
     def keys_file(self):
+        """Adds the layout's bindings to the person's keys.json; a key they already bound stays theirs."""
         ours, target = REPO / "keys.json", self.home / "keys.json"
-        if self.keys == "skip":
+        if self.skip_keys:
             return self.say("skipped", "keys.json")
-        if self.keys == "replace" or not target.exists():
+        if not target.exists():
             return self.install_file(ours, target, "keys.json")
         mine, theirs = read_json(ours), read_json(target)
         added, clashes = 0, []
@@ -129,7 +128,7 @@ class Installer:
         if clashes:
             self.note("keys.json kept your binding for: " + ", ".join(clashes))
         if not added:
-            return self.say("unchanged", "keys.json (merge)")
+            return self.say("unchanged", "keys.json")
         if not self.dry_run:
             self.backups.mkdir(parents=True, exist_ok=True)
             shutil.copy2(target, self.backups / "keys.json")
@@ -249,7 +248,7 @@ class Installer:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--home", type=Path, default=Path(os.environ.get("HERDR_APP_HOME") or Path.home() / ".config" / "herdr-app"), help="the Herdr home (default: $HERDR_APP_HOME or ~/.config/herdr-app)")
-    parser.add_argument("--keys", choices=["replace", "merge", "skip"], default="replace", help="keys.json: take this repository's (default), only add what is missing, or leave it")
+    parser.add_argument("--skip-keys", action="store_true", help="leave keys.json alone (the layout's shortcuts then do nothing)")
     parser.add_argument("--no-check", action="store_true", help="don't run herdr-app check on the installed mods")
     parser.add_argument("--no-switch", action="store_true", help="don't switch the running Herdr to the layout")
     parser.add_argument("--dry-run", action="store_true", help="say what would change and write nothing")
