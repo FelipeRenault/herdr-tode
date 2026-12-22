@@ -18,6 +18,13 @@ export function mainModels(catalog) {
     }));
 }
 
+// The effort a new session of `model` starts with: the level saved in Claude Code's
+// settings.json, else the model's own. Claude Code ignores a saved "max".
+export function startEffort(settings, model) {
+  const saved = settings?.modelSettings?.[model?.id]?.effortLevel;
+  return saved !== "max" && model?.levels.includes(saved) ? saved : model?.defaultEffort ?? null;
+}
+
 // The open picker, or null: its numbered rows (label without the ✔ of the session's
 // model), the row under the cursor (❯) and the effort shown below the rows.
 export function readPicker(screen) {

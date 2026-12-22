@@ -5,7 +5,7 @@ import { div } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
 import { theme, closeOverlay, home, readTextFile, setShared } from "herdr";
 import * as fs from "fs/promises";
-import { mainModels, EFFORT_LEVELS } from "./screen.js";
+import { mainModels, startEffort, EFFORT_LEVELS } from "./screen.js";
 
 export const SWITCH_KEY = "claude-status.switch";
 
@@ -27,13 +27,14 @@ export async function loadModels() {
   return [];
 }
 
-// What the popup lists for `kind`, given the session's model id and the lineup.
-function choices(kind, modelId, models) {
+// What the popup lists for `kind`, given the session's model id, the lineup and the
+// effort to mark as the default.
+function choices(kind, modelId, models, defaultEffort) {
   if (kind === "model") return models.map((m) => ({ key: m.id, label: m.name, detail: m.description, want: { model: m.name } }));
-  const model = models.find((m) => m.id === modelId);
-  const levels = model?.levels.length ? model.levels : EFFORT_LEVELS;
+  const own = models.find((m) => m.id === modelId)?.levels;
+  const levels = own?.length ? own : EFFORT_LEVELS;
   return levels.map((level) => ({
-    key: level, label: level, detail: level === model?.defaultEffort ? "default" : "", want: { effort: level, levels },
+    key: level, label: level, detail: level === defaultEffort ? "default" : "", want: { effort: level, levels },
   }));
 }
 
@@ -49,7 +50,17 @@ export default class Picker {
     this.overlay = p.overlay;
   }
 
-  init() {}
+  init(cx) {
+    if (this.kind !== "effort") return;
+    cx.spawn(async (cx) => {
+      let settings = null;
+      try {
+        settings = JSON.parse((await readTextFile(`${home()}/.claude/settings.json`)) ?? "null");
+      } catch {}
+      this.defaultEffort = startEffort(settings, this.models.find((m) => m.id === this.modelId));
+      cx.notify();
+    });
+  }
 
   isCurrent(choice) {
     return this.kind === "model" ? choice.key === this.modelId : choice.key === this.effort;
@@ -65,7 +76,7 @@ export default class Picker {
 
   render() {
     const t = theme();
-    const list = choices(this.kind, this.modelId, this.models);
+    const list = choices(this.kind, this.modelId, this.models, this.defaultEffort);
     const row = (c) => {
       const current = this.isCurrent(c);
       return h_flex().id(`pick-${c.key}`).h(ROW).flex_none().px(8).gap(8).items_center().rounded(6)
